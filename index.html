@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Day — Sneha 🍫💓</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Cinzel:wght@600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #2b0b0b, #0b0404);
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+section {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  animation: fade 1.2s ease;
+}
+
+section.active {
+  display: flex;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.container {
+  max-width: 550px;
+  padding: 20px;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* CHOCOLATE BAR */
+.chocolate {
+  margin: 35px auto;
+  width: 260px;
+  height: 380px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  position: relative;
+}
+
+.piece {
+  background: linear-gradient(145deg, #4b1c1c, #2b0f0f);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.3s, opacity 0.4s;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.piece:hover {
+  transform: scale(1.05);
+}
+
+.piece.eaten {
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+}
+
+/* LOVE WORD */
+.word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  opacity: 0;
+  animation: reveal 0.8s ease forwards;
+}
+
+@keyframes reveal {
+  0% { opacity: 0; transform: scale(0.5); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+
+/* PROGRESS */
+.progress {
+  margin-top: 20px;
+  height: 6px;
+  width: 100%;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff5f7e, #ff2e55);
+  transition: width 0.4s ease;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 30px;
+  padding: 12px 30px;
+  border-radius: 40px;
+  border: none;
+  background: linear-gradient(135deg, #ff5f7e, #ff2e55);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 0 25px rgba(255,90,120,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<!-- BITE SOUND -->
+<audio id="biteSound" preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9d3c8d02e5.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="active">
+  <div class="container">
+    <h1>For You, Sneha 🍫</h1>
+    <p>Finish this chocolate… one bite at a time 😌</p>
+
+    <div class="chocolate" id="chocolate"></div>
+
+    <div class="progress">
+      <span id="bar"></span>
+    </div>
+
+    <button class="btn" id="nextBtn" onclick="nextPage()">You finished it 💓</button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section>
+  <div class="container">
+    <h1>🍫💓</h1>
+    <p>
+      Just a normal chocolate for my sweetest chocolate girl 😭💓 🍫.....  
+      I know u taste much sweeter than chocolates,  
+      i just can't prove it 😭😭
+    </p>
+    <button class="btn" style="display:inline-block" onclick="nextPage()">Next ❤️</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section>
+  <div class="container">
+    <h1>You’re Sweeter Than Chocolate</h1>
+    <p>
+      Chocolate melts. You stay.<br>
+      Chocolate gives happiness. You give peace.<br>
+      Chocolate ends… you don’t.
+    </p>
+    <button class="btn" style="display:inline-block" onclick="nextPage()">Continue 🤍</button>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section>
+  <div class="container">
+    <h1>A Quiet Promise</h1>
+    <p>
+      I don’t promise perfection.<br>
+      I promise presence.<br><br>
+      Through chaos, calm, silence, and laughter —  
+      I choose you.
+    </p>
+    <button class="btn" style="display:inline-block" onclick="nextPage()">Last 💞</button>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section>
+  <div class="container">
+    <h1>🍫💓</h1>
+    <p>Happy Chocolate Day, my love.</p>
+    <h1>— Rohit</h1>
+  </div>
+</section>
+
+<script>
+let current = 0;
+const pages = document.querySelectorAll("section");
+
+const chocolate = document.getElementById("chocolate");
+const totalPieces = 16;
+let eaten = 0;
+
+const words = [
+  "mine", "always", "sweetheart", "forever",
+  "love", "you", "us", "home",
+  "smile", "safe", "warm", "peace",
+  "heart", "only", "choose", "ours"
+];
+
+const bite = document.getElementById("biteSound");
+
+for (let i = 0; i < totalPieces; i++) {
+  const piece = document.createElement("div");
+  piece.className = "piece";
+  piece.dataset.word = words[i];
+  piece.onclick = () => eat(piece);
+  chocolate.appendChild(piece);
+}
+
+function eat(piece) {
+  if (piece.classList.contains("eaten")) return;
+
+  bite.currentTime = 0;
+  bite.volume = 0.25;
+  bite.play();
+
+  const word = document.createElement("div");
+  word.className = "word";
+  word.textContent = piece.dataset.word;
+  piece.appendChild(word);
+
+  setTimeout(() => {
+    piece.classList.add("eaten");
+  }, 600);
+
+  eaten++;
+  document.getElementById("bar").style.width =
+    (eaten / totalPieces) * 100 + "%";
+
+  if (eaten === totalPieces) {
+    document.getElementById("nextBtn").style.display = "inline-block";
+  }
+}
+
+function nextPage() {
+  pages[current].classList.remove("active");
+  current++;
+  pages[current].classList.add("active");
+}
+</script>
+
+</body>
+  </html>
